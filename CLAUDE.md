@@ -49,3 +49,4 @@ Our engine: all of these match to the minute except tithi/yoga/karana (about 1 m
 - Venkat has weekday evenings and weekends; keep changes small and explain them in plain words.
 - After any engine change, run `scripts/check.ts` for Chennai and compare with the baseline above.
 - Run `npm run build` before pushing; Netlify deploys automatically from the main branch.
+- Netlify credits (Personal plan, 1,000 credits/month): each production deploy costs about 15 credits, while traffic costs very little (Dec 2026: 1,468 requests = 0.3 credits). The site was paused Oct–Dec 2026 after ~20 deploys used up the free plan. Batch work and push at most 2–4 times a week; never push one-line fixes on their own. Check Netlify → Usage weekly.
