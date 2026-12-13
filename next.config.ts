@@ -19,6 +19,11 @@ const nextConfig: NextConfig = {
         destination: "/:lang/:vratham/:year",
         permanent: true,
       },
+      {
+        source: "/:lang/:festival(pongal|thai-poosam|masi-magam|maha-shivaratri|panguni-uthiram|tamil-new-year|chithra-pournami|vaikasi-visakam|aadi-pooram|aadi-perukku|krishna-jayanthi|vinayagar-chathurthi|navaratri|deepavali|kanda-sashti|karthigai-deepam|vaikunta-ekadasi|arudra-darisanam|hanuman-jayanthi)/:year/chennai",
+        destination: "/:lang/:festival/:year",
+        permanent: true,
+      },
     ];
   },
 };

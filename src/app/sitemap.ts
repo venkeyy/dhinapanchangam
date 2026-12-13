@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { CITIES } from "@/engine/cities";
 import { CAL_MONTHS, CAL_YEARS, monthPath } from "@/lib/calendar";
 import { VRATHAM_KEYS, VRATHAM_YEARS, vrathamPath } from "@/lib/vratham";
+import { FESTIVAL_KEYS, FESTIVAL_YEARS, festivalPath, festivalsListPath } from "@/lib/festival";
 import { LANGS, SITE, TOOLS, type Lang } from "@/lib/site";
 
 type Entry = MetadataRoute.Sitemap[number];
@@ -38,6 +39,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ),
     ),
   );
+  const festivalLists = FESTIVAL_YEARS.flatMap((y) => both((l) => festivalsListPath(l, y), { changeFrequency: "monthly", priority: 0.9 }));
+  const festivals = FESTIVAL_KEYS.flatMap((k) =>
+    FESTIVAL_YEARS.flatMap((y) =>
+      CITIES.flatMap((c) =>
+        both((l) => festivalPath(l, k, y, c.slug), { changeFrequency: "monthly", priority: c.slug === "chennai" ? 0.9 : c.country === "IN" ? 0.6 : 0.5 }),
+      ),
+    ),
+  );
   const info = ["contact", "privacy"].flatMap((p) => both((l) => `/${l}/${p}`, { changeFrequency: "yearly", priority: 0.2 }));
-  return [...home, ...tools, ...years, ...months, ...vrathams, ...info];
+  return [...home, ...tools, ...years, ...months, ...vrathams, ...festivalLists, ...festivals, ...info];
 }
