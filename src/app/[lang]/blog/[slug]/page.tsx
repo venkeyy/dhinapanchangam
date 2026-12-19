@@ -3,14 +3,14 @@ import { notFound } from "next/navigation";
 import ArticlePage from "@/components/ArticlePage";
 import { ARTICLES, getArticle, guidePath } from "@/lib/articles";
 
-// Guides are English only for now: /ta/guide/... returns 404.
+// Guides are English only for now: /ta/blog/... returns 404.
 export const dynamicParams = false;
 
-export async function generateStaticParams({ params }: { params: { lang: string } }) {
-  return params.lang === "en" ? ARTICLES.map((a) => ({ slug: a.slug })) : [];
+export function generateStaticParams() {
+  return ARTICLES.map((a) => ({ lang: "en", slug: a.slug }));
 }
 
-export async function generateMetadata({ params }: PageProps<"/[lang]/guide/[slug]">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/[lang]/blog/[slug]">): Promise<Metadata> {
   const { lang, slug } = await params;
   const a = lang === "en" ? getArticle(slug) : undefined;
   if (!a) return {};
@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/guide/[slu
   };
 }
 
-export default async function Guide({ params }: PageProps<"/[lang]/guide/[slug]">) {
+export default async function Guide({ params }: PageProps<"/[lang]/blog/[slug]">) {
   const { lang, slug } = await params;
   const a = lang === "en" ? getArticle(slug) : undefined;
   if (!a) notFound();

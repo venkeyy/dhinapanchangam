@@ -22,7 +22,7 @@ export type Article = {
 };
 
 export const GUIDE_UPDATED = "19 December 2026";
-export const guidePath = (slug?: string) => (slug ? `/en/guide/${slug}` : "/en/guide");
+export const guidePath = (slug?: string) => (slug ? `/blog/${slug}` : "/blog");
 
 const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
@@ -173,7 +173,7 @@ export const ARTICLES: Article[] = [
         h: "How to choose a good time",
         list: [
           "Pick a good Gowri period (Amirtham, Uthi, Laabam, Dhanam or Sugam).",
-          "Check that it does not overlap [Rahu Kalam or Yamagandam](/en/guide/rahu-kalam). Many families skip any good period that overlaps them.",
+          "Check that it does not overlap [Rahu Kalam or Yamagandam](/blog/rahu-kalam). Many families skip any good period that overlaps them.",
           "For things like travel, buying, paying a first instalment or starting work, this is usually enough.",
           "For a wedding, house-warming or other major event, a full muhurtham from your priest or astrologer considers the tithi, natchathiram, lagnam and more.",
         ],
@@ -214,13 +214,13 @@ export const ARTICLES: Article[] = [
         p: [
           "A tithi is based on the distance between the Moon and the Sun. Every time the Moon moves 12 degrees further ahead of the Sun, a new tithi begins. There are 30 tithis in a lunar month: 15 in the waxing fortnight, Valarpirai (வளர்பிறை), ending with Pournami, the full moon, and 15 in the waning fortnight, Theipirai (தேய்பிறை), ending with Amavasai, the new moon.",
           "The tithis are Prathamai, Dvitiyai, Tritiyai, Chaturthi, Panchami, Sashti, Saptami, Ashtami, Navami, Dasami, Ekadasi, Dvadasi, Trayodasi, Chaturdasi and then Pournami or Amavasai.",
-          "A tithi does not follow the clock: it can start at any time and lasts from about 19 to 26 hours. That is why a panchangam shows the tithi with its ending time, for example “Sashti till 14:32, then Saptami”. Most vrathams, such as [Ekadasi, Pradosham and Sashti](/en/guide/vratham-days), depend on the tithi.",
+          "A tithi does not follow the clock: it can start at any time and lasts from about 19 to 26 hours. That is why a panchangam shows the tithi with its ending time, for example “Sashti till 14:32, then Saptami”. Most vrathams, such as [Ekadasi, Pradosham and Sashti](/blog/vratham-days), depend on the tithi.",
         ],
       },
       {
         h: "2. Vaaram (வாரம்) – the weekday",
         p: [
-          "Vaaram is the weekday: Gnayiru (Sunday), Thingal (Monday), Sevvai (Tuesday), Budhan (Wednesday), Viyazhan (Thursday), Velli (Friday) and Sani (Saturday). In the panchangam the day begins at sunrise, not midnight, so the hours after midnight still belong to the previous day until the sun rises. The weekday also decides [Rahu Kalam](/en/guide/rahu-kalam) and the [Gowri Nalla Neram](/en/guide/nalla-neram) order.",
+          "Vaaram is the weekday: Gnayiru (Sunday), Thingal (Monday), Sevvai (Tuesday), Budhan (Wednesday), Viyazhan (Thursday), Velli (Friday) and Sani (Saturday). In the panchangam the day begins at sunrise, not midnight, so the hours after midnight still belong to the previous day until the sun rises. The weekday also decides [Rahu Kalam](/blog/rahu-kalam) and the [Gowri Nalla Neram](/blog/nalla-neram) order.",
         ],
       },
       {
@@ -247,7 +247,7 @@ export const ARTICLES: Article[] = [
         h: "Other details you will often see",
         list: [
           "Sunrise and sunset: the day's timings are measured from these, and they change by city.",
-          "Tamil month and date: for example “Margazhi 4”. Tamil months follow the Sun. See [Tamil months explained](/en/guide/tamil-months).",
+          "Tamil month and date: for example “Margazhi 4”. Tamil months follow the Sun. See [Tamil months explained](/blog/tamil-months).",
           "Tamil year name: the 60-year cycle, for example Parabhava (2026–27).",
           "Rahu Kalam, Yamagandam, Kuligai and Nalla Neram: the good and bad periods of the day.",
           "Chandrashtamam (in many printed calendars): the days when the Moon is in the 8th sign from your birth sign, which many people avoid for important work.",

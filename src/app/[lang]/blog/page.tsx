@@ -6,16 +6,16 @@ import { ARTICLES, guidePath } from "@/lib/articles";
 import { pageSchema } from "@/lib/schema";
 import { SITE } from "@/lib/site";
 
-const TITLE = "Panchangam Guides";
+const TITLE = "Dhina Panchangam Blog";
 const DESC = "Simple guides to the Tamil panchangam: Rahu Kalam, Nalla Neram and Gowri Panchangam, tithi and natchathiram, Tamil months and vratham days.";
 
-export async function generateMetadata({ params }: PageProps<"/[lang]/guide">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/[lang]/blog">): Promise<Metadata> {
   const { lang } = await params;
   if (lang !== "en") return {};
   return { title: `${TITLE} – Learn the Tamil Panchangam | ${SITE.name.en}`, description: DESC, alternates: { canonical: guidePath() } };
 }
 
-export default async function Guides({ params }: PageProps<"/[lang]/guide">) {
+export default async function Guides({ params }: PageProps<"/[lang]/blog">) {
   const { lang } = await params;
   if (lang !== "en") notFound();
   return (
@@ -28,7 +28,7 @@ export default async function Guides({ params }: PageProps<"/[lang]/guide">) {
           description: DESC,
           crumbs: [
             { name: SITE.name.en, path: "/en" },
-            { name: "Guides", path: guidePath() },
+            { name: "Blog", path: guidePath() },
           ],
         })}
       />

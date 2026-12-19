@@ -94,7 +94,7 @@ export default function ArticlePage({ a }: { a: Article }) {
           description: a.desc,
           crumbs: [
             { name: SITE.name.en, path: "/en" },
-            { name: "Guides", path: guidePath() },
+            { name: "Blog", path: guidePath() },
             { name: a.title, path },
           ],
           extra: [
@@ -124,7 +124,7 @@ export default function ArticlePage({ a }: { a: Article }) {
           </Link>{" "}
           /{" "}
           <Link href={guidePath()} className="text-maroon hover:underline">
-            Guides
+            Blog
           </Link>
         </nav>
         <h1 className="text-3xl font-bold leading-tight sm:text-4xl">{a.title}</h1>
@@ -227,7 +227,7 @@ export default function ArticlePage({ a }: { a: Article }) {
           </section>
 
           <section className="rounded-lg border border-stone-200 p-4 dark:border-stone-700">
-            <h2 className="mb-2 font-semibold">More guides</h2>
+            <h2 className="mb-2 font-semibold">More from the blog</h2>
             <ul className="list-disc space-y-1 pl-5">
               {others.map((o) => (
                 <li key={o.slug}>

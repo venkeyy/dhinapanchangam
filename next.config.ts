@@ -9,9 +9,21 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/**": ["./node_modules/sweph/prebuilds/linux-x64/*.node", "./node_modules/sweph/build/Release/*.node"],
   },
+  // /blog and /blog/{slug} are served by the English pages at /en/blog/... (the address stays /blog).
+  async rewrites() {
+    return {
+      beforeFiles: [
+        { source: "/blog", destination: "/en/blog" },
+        { source: "/blog/:slug", destination: "/en/blog/:slug" },
+      ],
+    };
+  },
   async redirects() {
     return [
       { source: "/", destination: "/en", permanent: false },
+      // Blog lives at /blog/{slug}; the short-lived /en/guide addresses move there.
+      { source: "/en/guide", destination: "/blog", permanent: true },
+      { source: "/en/guide/:slug", destination: "/blog/:slug", permanent: true },
       // Chennai is the default city: its month calendar has no city in the address
       { source: "/:lang/tamil-calendar/:year/:month/chennai", destination: "/:lang/tamil-calendar/:year/:month", permanent: true },
       {
