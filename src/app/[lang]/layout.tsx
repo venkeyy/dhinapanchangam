@@ -40,6 +40,11 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
               <Link href={festivalsListPath(lang, FESTIVAL_YEARS[0])} className="hover:text-maroon">
                 {FE_UI.nav[lang]}
               </Link>
+              {lang === "en" && (
+                <Link href="/en/guide" className="hover:text-maroon">
+                  Guides
+                </Link>
+              )}
               <Link href={`/${other}`} className="rounded border border-stone-300 px-2 py-0.5 dark:border-stone-600" hrefLang={other}>
                 {T.langSwitch[lang]}
               </Link>

@@ -95,15 +95,15 @@ function sunTimes(date: string, place: Place) {
 
 // ---------- tables ----------
 // Rahu kalam, Yamagandam and Kuligai: which eighth of the daytime (1-based), by weekday Sun..Sat
-const RAHU = [8, 2, 7, 5, 6, 4, 3];
-const YAMA = [5, 4, 3, 2, 1, 7, 6];
-const KULIGAI = [7, 6, 5, 4, 3, 2, 1];
+export const RAHU = [8, 2, 7, 5, 6, 4, 3];
+export const YAMA = [5, 4, 3, 2, 1, 7, 6];
+export const KULIGAI = [7, 6, 5, 4, 3, 2, 1];
 
 // Gowri panchangam order by weekday (Sun..Sat), cross-checked against several
 // published Tamil calendars (Sep 2026). Saturday night's last slot varies
 // between sources (Rogam vs Soram); we follow the complete-set reading (Rogam).
 const G = (s: string) => s.split(" ") as GowriKey[];
-const GOWRI_DAY: GowriKey[][] = [
+export const GOWRI_DAY: GowriKey[][] = [
   G("uthi amirtham rogam laabam dhanam sugam soram visham"),
   G("amirtham visham rogam laabam dhanam sugam soram uthi"),
   G("rogam laabam dhanam sugam soram uthi visham amirtham"),
@@ -112,7 +112,7 @@ const GOWRI_DAY: GowriKey[][] = [
   G("sugam soram uthi visham amirtham rogam laabam dhanam"),
   G("soram uthi visham amirtham rogam laabam dhanam sugam"),
 ];
-const GOWRI_NIGHT: GowriKey[][] = [
+export const GOWRI_NIGHT: GowriKey[][] = [
   G("dhanam sugam soram visham uthi amirtham rogam laabam"),
   G("sugam soram uthi amirtham visham rogam laabam dhanam"),
   G("soram uthi visham amirtham rogam laabam dhanam sugam"),

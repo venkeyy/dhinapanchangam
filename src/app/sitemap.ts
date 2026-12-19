@@ -3,6 +3,7 @@ import { CITIES } from "@/engine/cities";
 import { CAL_MONTHS, CAL_YEARS, monthPath } from "@/lib/calendar";
 import { VRATHAM_KEYS, VRATHAM_YEARS, vrathamPath } from "@/lib/vratham";
 import { FESTIVAL_KEYS, FESTIVAL_YEARS, festivalPath, festivalsListPath } from "@/lib/festival";
+import { ARTICLES, guidePath } from "@/lib/articles";
 import { LANGS, SITE, TOOLS, type Lang } from "@/lib/site";
 
 type Entry = MetadataRoute.Sitemap[number];
@@ -48,5 +49,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ),
   );
   const info = ["contact", "privacy"].flatMap((p) => both((l) => `/${l}/${p}`, { changeFrequency: "yearly", priority: 0.2 }));
-  return [...home, ...tools, ...years, ...months, ...vrathams, ...festivalLists, ...festivals, ...info];
+  // Guides are English only, so no hreflang alternates.
+  const guides: Entry[] = [undefined, ...ARTICLES.map((a) => a.slug)].map((s) => ({
+    url: `${SITE.url}${guidePath(s)}`,
+    changeFrequency: "monthly",
+    priority: 0.8,
+  }));
+  return [...home, ...guides, ...tools, ...years, ...months, ...vrathams, ...festivalLists, ...festivals, ...info];
 }
